@@ -18,9 +18,30 @@ jobs:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: canary # bun lint is only in canary for now
+          bun-version: 1.5.0
       - run: bun install --frozen-lockfile
       - run: bun lint
       - run: bun fmt --check
       - run: bun check
       - run: bun run build
+
+  # The executable is trimmed, so only running it shows that nothing it needs was removed.
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t wildmint .
+      - run: |
+          docker run -d --name app -p 3000:3000 -v wildmint-db:/app/db \
+            -e DB_FILE_NAME=/app/db/wildmint.sqlite wildmint
+      - name: Smoke test
+        run: |
+          get() { curl -fsS -b cookies -c cookies "http://localhost:3000$1" "${@:2}"; }
+          get /api/ping --retry 30 --retry-delay 1 --retry-all-errors
+          get / | grep -q "<html"
+          get /api/auth/signup -H "Content-Type: application/json" -d '{"name":"Smoke"}'
+          docker restart app # the database is in the volume
+          get /api/auth/me --retry 30 --retry-delay 1 --retry-all-errors | grep Smoke
+          docker exec app /wildmint healthcheck
+      - run: docker logs app
+        if: always()

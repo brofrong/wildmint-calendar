@@ -16,4 +16,10 @@ bun --filter wildmint-front build
 bun --filter wildmint-back start
 ```
 
+Или соберите один исполняемый файл с сервером, SSR, статикой и миграциями (так собирается Docker-образ):
+
+```sh
+bun run --cwd apps/wildmint-back build:bin   # apps/wildmint-back/dist/wildmint
+```
+
 Сервер слушает порт `3000` (или `PORT` из окружения).

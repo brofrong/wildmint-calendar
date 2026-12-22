@@ -35,7 +35,7 @@
 
 ### Разработка
 
-Требуется [Bun](https://bun.sh/) 1.4.4+.
+Требуется [Bun](https://bun.sh/) 1.5+.
 
 ```sh
 bun install
@@ -56,6 +56,13 @@ bun run test         # модульные тесты (Vitest)
 ```sh
 bun --filter wildmint-front build
 bun --filter wildmint-back start
+```
+
+Или одним исполняемым файлом (Bun AOT, внутри сервер, SSR, статика и миграции) — так же собирается Docker-образ:
+
+```sh
+bun --filter wildmint-front build
+bun run --cwd apps/wildmint-back build:bin   # apps/wildmint-back/dist/wildmint
 ```
 
 ### Docker
