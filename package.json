@@ -6,13 +6,13 @@
     "dev": "turbo run dev"
   },
   "devDependencies": {
-    "turbo": "^2.9.17",
-    "typescript": "5.9.2"
+    "turbo": "^2.11.17",
+    "typescript": "5.9.3"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=18.20.8"
   },
-  "packageManager": "bun@1.4.4",
+  "packageManager": "bun@1.4.5",
   "workspaces": [
     "apps/*",
     "packages/*"
