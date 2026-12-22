@@ -38,6 +38,7 @@ function resolvePaths() {
 
 const { clientDirectory, serverEntryPoint } = resolvePaths();
 
+// bun-ignore TS100064 the build:bin script passes the SSR server as another entry point
 const { default: handler } = (await import(serverEntryPoint)) as {
   default: { fetch: (request: Request) => Response | Promise<Response> };
 };

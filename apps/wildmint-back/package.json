@@ -5,12 +5,13 @@
   "scripts": {
     "start": "bun run src/index.ts",
     "dev": "bun run --watch src/index.ts",
+    "build:bin": "cd .. && bun compile --no-script ./wildmint-back/src/main.ts ./wildmint-front/dist/server/server.js --trim --production --keep-names --disallow-code-generation-from-strings --asset wildmint-back/drizzle --asset wildmint-front/dist/client --outfile wildmint-back/dist/wildmint",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio"
   },
   "devDependencies": {
-    "@types/bun": "latest",
+    "@types/bun": "^1.5.0",
     "drizzle-kit": "^1.0.0-rc.5-ab785fc"
   },
   "peerDependencies": {
